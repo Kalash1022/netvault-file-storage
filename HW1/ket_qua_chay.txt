@@ -1,0 +1,66 @@
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Username: Account is not exist
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Username: Account is banned
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Post message: You have not logged in.
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: You have not logged in.
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Username: Hello tungbt
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Username: You have already logged in
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Post message: Successful post
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Successful log out
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Post message: You have not logged in.
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: You have not logged in.
+
+1. Log in
+2. Post message
+3. Logout
+4. Exit
+Your choice: Goodbye!

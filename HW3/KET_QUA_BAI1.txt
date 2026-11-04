@@ -1,0 +1,23 @@
+CLIENT
+Le Quang Loi - 20235767 - UDP string client
+Input string (empty to quit): 123
+abcd
+Input string (empty to quit): 20235767
+LeQuangLoi
+Input string (empty to quit): 123
+Input string (empty to quit): abcd
+Input string (empty to quit): Error
+Input string (empty to quit): 
+SERVER
+Le Quang Loi - 20235767 - UDP string server
+Listening on port 15501...
+Received from 127.0.0.1:61030: 1a2b3cd
+Sent: digit string and letter string
+Received from 127.0.0.1:61030: LeQuangLoi20235767
+Sent: digit string and letter string
+Received from 127.0.0.1:61030: 123
+Sent: digit string and letter string
+Received from 127.0.0.1:61030: abcd
+Sent: digit string and letter string
+Received from 127.0.0.1:61030: Ab15CD$
+Sent: Error

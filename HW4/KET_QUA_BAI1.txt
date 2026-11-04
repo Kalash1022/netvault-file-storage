@@ -1,0 +1,22 @@
+LE QUANG LOI - 20235767 - HW4 BAI 1
+
+CLIENT
+Le Quang Loi - 20235767 | Bai 1 TCP client
+Input string (empty to exit): 123
+abcd
+Input string (empty to exit): 20235767
+LeQuangLoi
+Input string (empty to exit): 123
+Input string (empty to exit): abcd
+Input string (empty to exit): Error
+Input string (empty to exit): 
+SERVER
+Le Quang Loi - 20235767 | Bai 1 TCP server | port 15641
+Input: 1a2b3cd | Output: split OK
+Input: LeQuangLoi20235767 | Output: split OK
+Input: 123 | Output: split OK
+Input: abcd | Output: split OK
+Input: Ab15CD$ | Output: Error
+Input: Loi20235 | Output: split OK
+
+PASS: TCP fragmented-byte test

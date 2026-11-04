@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>IT4062 HW5 – Kết quả kiểm thử</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#e5e7eb;font:18px Consolas,"Courier New",monospace;padding:34px}h1{color:#67e8f9;font-size:27px;margin:0 0 8px}p{color:#94a3b8;margin:0 0 28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1500px}.panel{border:1px solid #475569;border-radius:11px;background:#030712;overflow:hidden}.head{font:600 18px Arial;background:#1e293b;padding:15px 20px}.body{padding:22px;white-space:pre-wrap;line-height:1.5}.green{color:#86efac}.yellow{color:#facc15}.red{color:#fca5a5}
+</style></head><body><h1>LÊ QUANG LỢI · 20235767 · IT4062 HW5</h1>
+<p>Ảnh tổng hợp từ log kiểm thử chương trình TCP thực tế; không phải ảnh chụp cửa sổ terminal.</p>
+<div class="grid">
+<div class="panel"><div class="head">Hai client đồng thời</div><div class="body"><span class="yellow">Client A:</span> LOGIN LeQuangLoi20235767
+<span class="green">→ OK LOGIN LeQuangLoi20235767</span>
+
+<span class="yellow">Client B:</span> LOGIN LeQuangLoi20235767
+<span class="green">→ OK LOGIN LeQuangLoi20235767</span>
+
+<span class="yellow">Client A:</span> LOGIN demo123
+<span class="red">→ ERR ALREADY_LOGGED_IN</span>
+
+<span class="yellow">Client A:</span> LOGOUT
+<span class="green">→ OK LOGOUT</span>
+
+<span class="yellow">Client A:</span> LOGOUT
+<span class="red">→ ERR NOT_LOGGED_IN</span>
+
+Đăng nhập đúng đặt lại bộ đếm mật khẩu sai.
+Gói TCP chia từng byte và gộp nhiều lệnh: PASS.</div></div>
+<div class="panel"><div class="head">Khóa tài khoản và lưu file</div><div class="body"><span class="yellow">demo123: mật khẩu sai lần 1</span>
+→ ERR WRONG_PASSWORD 1/4
+
+<span class="yellow">demo123: mật khẩu sai lần 2</span>
+→ ERR WRONG_PASSWORD 2/4
+
+<span class="yellow">demo123: mật khẩu sai lần 3</span>
+→ ERR WRONG_PASSWORD 3/4
+
+<span class="yellow">demo123: mật khẩu sai lần 4</span>
+<span class="red">→ ERR ACCOUNT_LOCKED</span>
+
+Nhập đúng sau đó:
+<span class="red">→ ERR ACCOUNT_LOCKED</span>
+
+account.txt: demo123 pass123 0
+Khởi động lại server: tài khoản vẫn khóa.
+<span class="green">PASS: trạng thái khóa được lưu bền vững.</span></div></div>
+</div></body></html>

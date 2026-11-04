@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>HW4 Bai 1 - ket qua kiem thu</title>
+<style>body{background:#111827;color:#e5e7eb;font:20px Consolas,monospace;margin:32px}h1{color:#67e8f9;font-size:26px}p{color:#94a3b8}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:#030712;border:1px solid #374151;border-radius:10px;overflow:hidden}h2{font:600 20px Arial;background:#1f2937;margin:0;padding:16px}pre{padding:20px;font:20px/1.55 Consolas,monospace;white-space:pre-wrap;margin:0}</style></head><body>
+<h1>LÊ QUANG LỢI · 20235767 · IT4062 HW4 · BÀI 1 TCP</h1><p>Ảnh trình bày từ log của lần chạy kiểm thử client/server thực tế</p>
+<main><section><h2>Client · Input / Output</h2><pre>Input: 1a2b3cd
+Output: 123
+        abcd
+
+Input: LeQuangLoi20235767
+Output: 20235767
+        LeQuangLoi
+
+Input: 123
+Output: 123
+
+Input: abcd
+Output: abcd
+
+Input: Ab15CD$
+Output: Error
+
+PASS: TCP chia nhỏ yêu cầu thành từng byte</pre></section>
+<section><h2>Server · port 15641</h2><pre>Le Quang Loi - 20235767
+
+Input: 1a2b3cd
+Output: split OK
+
+Input: LeQuangLoi20235767
+Output: split OK
+
+Input: 123
+Output: split OK
+
+Input: abcd
+Output: split OK
+
+Input: Ab15CD$
+Output: Error
+
+Input: Loi20235
+Output: split OK</pre></section></main></body></html>

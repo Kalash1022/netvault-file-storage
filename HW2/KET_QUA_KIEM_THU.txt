@@ -1,0 +1,28 @@
+LE QUANG LOI - 20235767 - IT4062 HW2
+Ngay kiem thu: 16/09/2026
+
+> resolver.exe dns.google
+Official IP: 8.8.4.4
+Alias IP:
+8.8.8.8
+
+> resolver.exe 8.8.8.8
+Official name: dns.google
+
+> resolver.exe lequangloi-20235767.invalid
+Not found information
+
+> resolver.exe 259.20.23.57
+Not found information
+
+> resolver.exe 1.2.3
+Not found information
+
+> resolver.exe
+Usage: resolver.exe <domain-name-or-IPv4>
+
+> resolver.exe google.com extra
+Usage: resolver.exe <domain-name-or-IPv4>
+
+Tong ket: 7/7 truong hop dat.
+Luu y: Ket qua DNS co the thay doi tuy thoi diem va mang dang su dung.

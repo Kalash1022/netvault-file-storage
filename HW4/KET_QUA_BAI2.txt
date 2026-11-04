@@ -1,0 +1,19 @@
+LE QUANG LOI - 20235767 - HW4 BAI 2
+
+CLIENT
+Le Quang Loi - 20235767 | Bai 2 TCP file client
+File path (empty to exit): Successful transfering
+File path (empty to exit): Error: File not found
+File path (empty to exit): Error: File is existent on server
+File path (empty to exit): Successful transfering
+File path (empty to exit): Successful transfering
+File path (empty to exit): 
+SERVER
+Le Quang Loi - 20235767 | Bai 2 TCP file server | port 15642
+Saved: LeQuangLoi_20235767.bin (256000 bytes)
+Duplicate: LeQuangLoi_20235767.bin
+Saved: empty_20235767.dat (0 bytes)
+Saved: big_20235767.bin (104857600 bytes)
+Interrupted: interrupted_20235767.avi
+
+PASS: 256 KB binary checksum, 0-byte file, 100 MB file, interrupted transfer cleanup

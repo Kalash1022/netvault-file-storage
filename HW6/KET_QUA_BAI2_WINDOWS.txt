@@ -1,0 +1,56 @@
+LE QUANG LOI - 20235767 - IT4062 HW6 BAI 2
+WINDOWS BEHAVIOR DEMO: select(), NOT fork()
+
+TWO SIMULTANEOUS TCP CLIENTS
+Client A: LOGIN LeQuangLoi20235767 -> OK LOGIN
+Client B: LOGIN LeQuangLoi20235767 -> OK LOGIN
+Client A: LOGIN demo123 -> ERR ALREADY_LOGGED_IN
+Client A: LOGOUT -> OK LOGOUT
+Client A: LOGOUT -> ERR NOT_LOGGED_IN
+Client A: LOGIN nobody -> ERR ACCOUNT_NOT_FOUND
+Client A: LOGIN locked_demo -> ERR ACCOUNT_LOCKED
+
+Correct password resets the wrong-password counter -> PASS
+
+WRONG PASSWORD FOR demo123
+Attempt 1 -> ERR WRONG_PASSWORD 1/4
+Attempt 2 -> ERR WRONG_PASSWORD 2/4
+Attempt 3 -> ERR WRONG_PASSWORD 3/4
+Attempt 4 -> ERR ACCOUNT_LOCKED
+Correct password afterwards -> ERR ACCOUNT_LOCKED
+Restart server -> demo123 still locked (account.txt status 0)
+
+TCP BYTE STREAM
+Fragmented LOGIN delivered one byte at a time -> OK LOGIN
+Two LOGOUT commands sent in one TCP write -> two distinct responses
+
+INTERACTIVE CLIENT
+Le Quang Loi - 20235767 | HW6 Bai 2 fork-server client
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: User ID: Password: Login successful: LeQuangLoi20235767
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: User ID: Password: You have already logged in on this client
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: Logout successful
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: You have not logged in
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: 
+SERVER LOG
+Le Quang Loi - 20235767 | HW6 Bai 2 Windows demo (select, not fork) | port 15662
+Loaded 3 accounts from account.txt

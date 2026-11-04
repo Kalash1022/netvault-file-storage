@@ -1,0 +1,24 @@
+LE QUANG LOI - 20235767 - HW6 BAI 2 REAL LINUX fork() SERVER
+
+Client A and B simultaneously: OK LOGIN LeQuangLoi20235767
+Client A second login: ERR ALREADY_LOGGED_IN
+Client A logout: OK LOGOUT
+Client A second logout: ERR NOT_LOGGED_IN
+Unknown user: ERR ACCOUNT_NOT_FOUND
+Initially locked user: ERR ACCOUNT_LOCKED
+
+Four wrong passwords from four forked child processes:
+ERR WRONG_PASSWORD 1/4
+ERR ACCOUNT_LOCKED
+ERR WRONG_PASSWORD 3/4
+ERR WRONG_PASSWORD 2/4
+Correct password afterwards: ERR ACCOUNT_LOCKED
+account.txt: demo123 pass123 0
+attempts.txt: demo123 4
+After server restart: ERR ACCOUNT_LOCKED
+
+Two commands in one TCP write: OK LOGIN, then OK LOGOUT
+PASS: account lock coordinated with fcntl across child processes
+
+SERVER LOG
+Le Quang Loi - 20235767 | HW6 Bai 2 fork server | port 15665

@@ -1,0 +1,25 @@
+CLIENT
+Le Quang Loi - 20235767 - UDP DNS client
+Domain or IP (empty to quit): Official IP: 8.8.8.8
+Alias IP:
+8.8.4.4
+Domain or IP (empty to quit): Official name: dns.google
+Domain or IP (empty to quit): Not found information
+Domain or IP (empty to quit): IP Address is invalid
+Domain or IP (empty to quit): IP Address is invalid
+Domain or IP (empty to quit): 
+SERVER
+Le Quang Loi - 20235767 - UDP DNS server
+Listening on port 15502...
+Received from 127.0.0.1:61031: dns.google
+Sent: Official IP: 8.8.8.8
+Alias IP:
+8.8.4.4
+Received from 127.0.0.1:61031: 8.8.8.8
+Sent: Official name: dns.google
+Received from 127.0.0.1:61031: lequangloi-20235767.invalid
+Sent: Not found information
+Received from 127.0.0.1:61031: 259.12.34.12
+Sent: IP Address is invalid
+Received from 127.0.0.1:61031: 1.2.3
+Sent: IP Address is invalid

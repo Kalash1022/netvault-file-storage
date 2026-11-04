@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>HW6 Bài 2 - kết quả kiểm thử</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#e5e7eb;font:18px Consolas,"Courier New",monospace;padding:34px}h1{color:#67e8f9;font-size:27px;margin:0 0 8px}p{color:#94a3b8;margin:0 0 25px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:#030712;border:1px solid #475569;border-radius:11px;overflow:hidden}.head{background:#1e293b;font:600 19px Arial;padding:15px 20px}.body{padding:20px;white-space:pre-wrap;line-height:1.5}.yellow{color:#facc15}.green{color:#86efac}.red{color:#fca5a5}</style></head><body>
+<h1>LÊ QUANG LỢI · 20235767 · IT4062 HW6 · BÀI 2</h1>
+<p>Ảnh trình bày từ log kiểm thử server fork() chạy trên Linux thật; không phải ảnh chụp cửa sổ terminal.</p>
+<div class="grid"><div class="panel"><div class="head">Hai client TCP đồng thời</div><div class="body"><span class="yellow">Client A:</span> LOGIN LeQuangLoi20235767
+<span class="green">→ OK LOGIN LeQuangLoi20235767</span>
+
+<span class="yellow">Client B:</span> LOGIN LeQuangLoi20235767
+<span class="green">→ OK LOGIN LeQuangLoi20235767</span>
+
+<span class="yellow">Client A:</span> LOGIN demo123
+<span class="red">→ ERR ALREADY_LOGGED_IN</span>
+
+<span class="yellow">Client A:</span> LOGOUT
+<span class="green">→ OK LOGOUT</span>
+
+<span class="yellow">Client A:</span> LOGOUT lần nữa
+<span class="red">→ ERR NOT_LOGGED_IN</span></div></div>
+<div class="panel"><div class="head">4 tiến trình con · khóa dùng chung</div><div class="body">4 client nhập sai mật khẩu demo123
+→ ERR WRONG_PASSWORD 1/4
+→ ERR WRONG_PASSWORD 2/4
+→ ERR WRONG_PASSWORD 3/4
+<span class="red">→ ERR ACCOUNT_LOCKED</span>
+
+Nhập đúng sau đó:
+<span class="red">→ ERR ACCOUNT_LOCKED</span>
+
+account.txt: demo123 pass123 0
+attempts.txt: demo123 4
+
+Khởi động lại server:
+<span class="red">→ ERR ACCOUNT_LOCKED</span>
+
+<span class="green">PASS: fork() + fcntl() file lock</span></div></div></div></body></html>

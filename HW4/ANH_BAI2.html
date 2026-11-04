@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>HW4 Bai 2 - ket qua kiem thu</title>
+<style>body{background:#111827;color:#e5e7eb;font:19px Consolas,monospace;margin:32px}h1{color:#67e8f9;font-size:26px}p{color:#94a3b8}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:#030712;border:1px solid #374151;border-radius:10px;overflow:hidden}h2{font:600 20px Arial;background:#1f2937;margin:0;padding:16px}pre{padding:20px;font:19px/1.55 Consolas,monospace;white-space:pre-wrap;margin:0}</style></head><body>
+<h1>LÊ QUANG LỢI · 20235767 · IT4062 HW4 · BÀI 2 TCP FILE</h1><p>Ảnh trình bày từ log của lần chạy kiểm thử client/server thực tế</p>
+<main><section><h2>Client · Input / Output</h2><pre>LeQuangLoi_20235767.bin
+→ Successful transfering
+
+missing_20235767.rar
+→ Error: File not found
+
+LeQuangLoi_20235767.bin (gửi lại)
+→ Error: File is existent on server
+
+empty_20235767.dat
+→ Successful transfering
+
+big_20235767.bin (100 MB)
+→ Successful transfering</pre></section>
+<section><h2>Server · port 15642</h2><pre>Saved: LeQuangLoi_20235767.bin
+(256000 bytes)
+
+Duplicate: LeQuangLoi_20235767.bin
+
+Saved: empty_20235767.dat
+(0 bytes)
+
+Saved: big_20235767.bin
+(104857600 bytes)
+
+Interrupted: interrupted_20235767.avi
+File dở dang đã được xóa.
+
+PASS: SHA-256 file nhị phân
+PASS: file 100 MB
+PASS: ngắt kết nối</pre></section></main></body></html>

@@ -1,0 +1,60 @@
+LE QUANG LOI - 20235767 - HW6 BAI 1
+
+Input: Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+Key: 3
+Encrypted: Oh Txdqj Orl 20235767: Khoor, Cheud! ABC def abc.
+Decrypted: Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+
+PASS: empty file, binary file 204800 bytes, 8 concurrent clients
+PASS: TCP key frame fragmented into single bytes
+PASS: temporary server files cleaned up
+
+CLI ENCRYPT
+Le Quang Loi - 20235767 | HW6 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful encryption. Output: output/LeQuangLoi_20235767.txt.enc
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: 
+CLI DECRYPT
+Le Quang Loi - 20235767 | HW6 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful decryption. Output: output/LeQuangLoi_20235767.txt.enc.dec
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: 
+SERVER LOG
+Le Quang Loi - 20235767 | HW6 Bai 1 threaded server | port 15661
+Request 1: completed
+Request 2: completed
+Request 3: completed
+Request 4: completed
+Request 5: completed
+Request 6: completed
+Request 9: completed
+Request 11: completed
+Request 12: completed
+Request 8: completed
+Request 7: completed
+Request 13: completed
+Request 10: completed
+Request 14: completed
+Request 15: completed
+Request 16: completed
+Request 17: completed
+Request 18: completed
+Request 19: completed
+Request 20: completed
+Request 21: completed
+Request 22: completed
+Request 23: completed

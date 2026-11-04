@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>HW3 Bài 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#e5e7eb;font-family:Consolas,"Courier New",monospace;padding:28px}.head{color:#67e8f9;font-size:25px;font-weight:700;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.win{border:1px solid #475569;border-radius:10px;overflow:hidden;box-shadow:0 14px 35px #0008}.bar{background:#1e293b;padding:13px 17px;font:600 17px "Segoe UI",sans-serif}.term{background:#030712;padding:20px;font-size:17px;line-height:1.48;white-space:pre-wrap;min-height:720px}.cmd{color:#facc15}.ok{color:#86efac}.info{color:#93c5fd}
+</style></head><body>
+<div class="head">LÊ QUANG LỢI — 20235767 — IT4062 HW3 — BÀI 1 UDP</div>
+<div class="grid"><section class="win"><div class="bar">CLIENT — 127.0.0.1:15501</div><div class="term"><span class="info">Le Quang Loi - 20235767 - UDP string client</span>
+
+<span class="cmd">Input: 1a2b3cd</span>
+123
+abcd
+
+<span class="cmd">Input: LeQuangLoi20235767</span>
+20235767
+LeQuangLoi
+
+<span class="cmd">Input: 123</span>
+123
+
+<span class="cmd">Input: abcd</span>
+abcd
+
+<span class="cmd">Input: Ab15CD$</span>
+Error
+
+<span class="ok">PASS: chữ-số, chỉ số, chỉ chữ, ký tự lỗi</span></div></section>
+<section class="win"><div class="bar">SERVER — UDP PORT 15501</div><div class="term"><span class="info">Le Quang Loi - 20235767 - UDP string server</span>
+Listening on port 15501...
+
+Received: 1a2b3cd
+Sent: digit string and letter string
+
+Received: LeQuangLoi20235767
+Sent: digit string and letter string
+
+Received: 123
+Sent: digit string and letter string
+
+Received: abcd
+Sent: digit string and letter string
+
+Received: Ab15CD$
+Sent: Error
+
+<span class="ok">UDP client/server hoạt động thành công</span></div></section></div>
+</body></html>

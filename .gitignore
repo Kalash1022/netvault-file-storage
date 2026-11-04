@@ -1,0 +1,16 @@
+*.exe
+*.o
+*.obj
+*.zip
+.tools/
+.edge-*/
+__pycache__/
+**/uploads/
+**/output/
+**/server_files/
+**/auth.lock
+**/attempts.txt
+**/server
+**/client
+*.log
+.env*

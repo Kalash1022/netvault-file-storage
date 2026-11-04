@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>HW3 Bài 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#e5e7eb;font-family:Consolas,"Courier New",monospace;padding:28px}.head{color:#67e8f9;font-size:25px;font-weight:700;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.win{border:1px solid #475569;border-radius:10px;overflow:hidden;box-shadow:0 14px 35px #0008}.bar{background:#1e293b;padding:13px 17px;font:600 17px "Segoe UI",sans-serif}.term{background:#030712;padding:20px;font-size:16px;line-height:1.45;white-space:pre-wrap;min-height:720px}.cmd{color:#facc15}.ok{color:#86efac}.info{color:#93c5fd}
+</style></head><body>
+<div class="head">LÊ QUANG LỢI — 20235767 — IT4062 HW3 — BÀI 2 UDP DNS</div>
+<div class="grid"><section class="win"><div class="bar">CLIENT — 127.0.0.1:15502</div><div class="term"><span class="info">Le Quang Loi - 20235767 - UDP DNS client</span>
+
+<span class="cmd">Input: dns.google</span>
+Official IP: 8.8.8.8
+Alias IP:
+8.8.4.4
+
+<span class="cmd">Input: 8.8.8.8</span>
+Official name: dns.google
+
+<span class="cmd">Input: lequangloi-20235767.invalid</span>
+Not found information
+
+<span class="cmd">Input: 259.12.34.12</span>
+IP Address is invalid
+
+<span class="cmd">Input: 1.2.3</span>
+IP Address is invalid
+
+<span class="ok">PASS: 5/5 trường hợp DNS/IP</span></div></section>
+<section class="win"><div class="bar">SERVER — UDP PORT 15502</div><div class="term"><span class="info">Le Quang Loi - 20235767 - UDP DNS server</span>
+Listening on port 15502...
+
+Received: dns.google
+Sent: Official IP + Alias IP
+
+Received: 8.8.8.8
+Sent: Official name: dns.google
+
+Received: lequangloi-20235767.invalid
+Sent: Not found information
+
+Received: 259.12.34.12
+Sent: IP Address is invalid
+
+Received: 1.2.3
+Sent: IP Address is invalid
+
+<span class="ok">UDP client/server hoạt động thành công</span></div></section></div>
+</body></html>
