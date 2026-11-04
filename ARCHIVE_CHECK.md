@@ -12,6 +12,15 @@ scripts are Windows-specific except the WSL harness, whose distro/mount path mus
 be adapted to the local machine. Browser profiles, tool installations, binary
 outputs and repeated submission ZIP files are excluded.
 
+Follow-up WSL check on 2026-11-04: read-only execution outside the sandbox
+successfully listed the existing `docker-desktop` distro. The shell started in
+`/mnt/host/d/Mobile/project-archive/staging/network-programming-homework`.
+`command -v gcc`, `command -v make` and `command -v clang` returned no paths,
+so that existing distro cannot provide the needed compiler/build tools.
+No WSL distribution, compiler, package or global configuration was installed or
+changed. The initial sandbox E_ACCESSDENIED was an access limitation, not evidence
+that WSL was absent.
+
 Generated uploads and Caesar output are preserved separately in a local private
 backup, outside this Git tree. account.txt files contain documented synthetic
 assignment accounts, not production credentials.
