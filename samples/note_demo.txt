@@ -1,0 +1,8 @@
+NETVAULT - DEMO LUU TRU FILE
+
+1. Tao tai khoan va dang nhap.
+2. Tao thu muc BaoCao tren server.
+3. Tai file nay len thu muc BaoCao.
+4. Tai xuong va so sanh noi dung/SHA-256.
+5. Doi ten, di chuyen va xoa.
+6. Dang nhap tai khoan khac de kiem tra thu muc rieng.

@@ -1,0 +1,15 @@
+{
+  "passed": [
+    "Render login screen",
+    "Register, login and render private file manager",
+    "Create folder using GUI action",
+    "Open folder from tree selection",
+    "Upload two files, update progress and refresh table",
+    "Rename selected file",
+    "Download through GUI and verify original bytes",
+    "Delete files with confirmation",
+    "Navigate up and delete empty folder",
+    "Logout and clear password field"
+  ],
+  "errors": []
+}

@@ -1,0 +1,179 @@
+{
+  "project": "NetVault",
+  "passed": 34,
+  "failed": false,
+  "checks": [
+    {
+      "test": "TLS handshake and protocol HELLO",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Reject unauthenticated file operations",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Registration recovers an empty uncommitted home",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Register two independent users",
+      "status": "PASS",
+      "seconds": 0.094
+    },
+    {
+      "test": "Reject duplicate/invalid usernames and short passwords",
+      "status": "PASS",
+      "seconds": 0.047
+    },
+    {
+      "test": "Reject wrong password; close after five failed logins",
+      "status": "PASS",
+      "seconds": 2.234
+    },
+    {
+      "test": "Login and empty private directories",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Nested folders, Unicode and JSON-safe filenames",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Text upload/download with SHA-256",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Binary file crossing many frames",
+      "status": "PASS",
+      "seconds": 0.734
+    },
+    {
+      "test": "Zero-byte file transfer",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Repeated directory listing retains all entries",
+      "status": "PASS",
+      "seconds": 0.015
+    },
+    {
+      "test": "No accidental overwrite; explicit overwrite works",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Rename and move file/folder without overwriting",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Only delete empty folders; file deletion works",
+      "status": "PASS",
+      "seconds": 0.015
+    },
+    {
+      "test": "Account isolation and traversal rejection",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Symbolic-link escape blocked at every path component",
+      "status": "PASS",
+      "seconds": 0.172
+    },
+    {
+      "test": "Reject embedded NUL, malformed UTF-8 and backslashes",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Fragmented and coalesced application frames",
+      "status": "PASS",
+      "seconds": 2.11
+    },
+    {
+      "test": "Oversized frame disconnects only that client",
+      "status": "PASS",
+      "seconds": 2.046
+    },
+    {
+      "test": "100 MiB upload limit checked before allocation",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Incorrect SHA-256 and short upload never committed",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Interrupted upload cleanup and existing file preservation",
+      "status": "PASS",
+      "seconds": 2.141
+    },
+    {
+      "test": "Upload cancel cleans staging and retains session",
+      "status": "PASS",
+      "seconds": 0.062
+    },
+    {
+      "test": "Download cancel removes partial local file",
+      "status": "PASS",
+      "seconds": 2.094
+    },
+    {
+      "test": "Eight concurrent clients transfer distinct files",
+      "status": "PASS",
+      "seconds": 2.141
+    },
+    {
+      "test": "Concurrent non-overwrite commits produce one winner",
+      "status": "PASS",
+      "seconds": 4.234
+    },
+    {
+      "test": "Paused transfer does not block another session",
+      "status": "PASS",
+      "seconds": 2.125
+    },
+    {
+      "test": "Moved upload parent is revalidated before commit",
+      "status": "PASS",
+      "seconds": 2.125
+    },
+    {
+      "test": "A second server cannot reuse active storage",
+      "status": "PASS",
+      "seconds": 0.094
+    },
+    {
+      "test": "TLS rejects an untrusted server certificate",
+      "status": "PASS",
+      "seconds": 2.078
+    },
+    {
+      "test": "Logout removes access; another account has a clean session",
+      "status": "PASS",
+      "seconds": 2.094
+    },
+    {
+      "test": "SQLite stores salted password hashes, not passwords",
+      "status": "PASS",
+      "seconds": 0.156
+    },
+    {
+      "test": "Accounts and files persist after server restart",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  ],
+  "error": null,
+  "run": "D:\\Netdev\\project\\test-results\\run-e68712b94e"
+}
