@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real TLS/C-server integration checks. Windows: py tests/integration.py --wsl"""
+"""Real TCP/C-server integration checks. Windows: py tests/integration.py --wsl"""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import argparse
@@ -9,18 +9,16 @@ import os
 import re
 import socket
 import sqlite3
-import ssl
 import struct
 import subprocess
 import sys
-import threading
 import time
 import traceback
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "client"))
-from protocol import (VaultClient, VaultError, TransferCancelled, text_field, HEADER,
+from protocol import (VaultClient, VaultError, text_field, HEADER,
                       HELLO, REGISTER, LOGIN, LIST, MKDIR, DELETE, RENAME, PUT,
                       DATA, COMMIT, GET, ABORT, RESPONSE)
 
@@ -37,11 +35,9 @@ def expect_error(code, function):
 class Checks:
     def __init__(self, args):
         self.args = args
-        self.folder = ROOT / "test-results" / ("run-" + uuid.uuid4().hex[:10])
+        self.folder = ROOT / "test-results" / ("simple-" + uuid.uuid4().hex[:10])
         self.folder.mkdir(parents=True)
-        (self.folder / "certs").mkdir()
         (self.folder / "run.sh").write_text('#!/bin/sh\necho TEST_PID=$$\nexec "$@"\n', encoding="utf-8", newline="\n")
-        self.cert = self.folder / "certs" / "server.crt"
         self.password = "Demo2026!network"
         self.process = self.log_handle = None
         self.results = []
@@ -52,8 +48,7 @@ class Checks:
 
     def start(self):
         relative = self.folder.relative_to(ROOT).as_posix()
-        options = ["--port", str(self.port), "--bind", "0.0.0.0", "--data", relative + "/data",
-                   "--cert", relative + "/certs/server.crt", "--key", relative + "/certs/server.key"]
+        options = ["--port", str(self.port), "--bind", "0.0.0.0", "--data", relative + "/data"]
         server = Path(self.args.server).as_posix()
         if not Path(server).is_absolute() and not server.startswith("./"):
             server = "./" + server
@@ -67,13 +62,12 @@ class Checks:
         for _ in range(160):
             if self.process.poll() is not None:
                 raise RuntimeError((self.folder / "server.log").read_text(errors="replace"))
-            if self.cert.exists():
-                try:
-                    client = self.connect()
-                    client.close()
-                    return
-                except (OSError, ValueError):
-                    pass
+            try:
+                client = self.connect()
+                client.close()
+                return
+            except (OSError, ValueError):
+                pass
             time.sleep(.1)
         raise RuntimeError("C server was not reachable from the client within 16 seconds")
 
@@ -102,7 +96,7 @@ class Checks:
 
     def connect(self, name=None):
         client = VaultClient()
-        client.connect("localhost", self.port, self.cert)
+        client.connect("localhost", self.port)
         self.clients.append(client)
         if name:
             client.login(name, self.password)
@@ -119,13 +113,13 @@ class Checks:
         path.write_bytes(content)
         return path
 
-    def put_payload(self, path, data, digest=None, size=None, overwrite=False):
-        return text_field(path) + struct.pack("!Q", len(data) if size is None else size) + (digest or hashlib.sha256(data).digest()) + bytes([overwrite])
+    def put_payload(self, path, data, size=None, overwrite=False):
+        return text_field(path) + struct.pack("!Q", len(data) if size is None else size) + bytes([overwrite])
 
     def run(self):
         self.start()
         guest = self.connect()
-        self.check("TLS handshake and protocol HELLO", lambda: self._hello(guest))
+        self.check("TCP connection and protocol HELLO", lambda: self._hello(guest))
         self.check("Reject unauthenticated file operations", lambda: self._unauth(guest))
         self.check("Registration recovers an empty uncommitted home", self._orphan_home)
         self.check("Register two independent users", lambda: self._register(guest))
@@ -135,7 +129,7 @@ class Checks:
         self.bob = self.connect("bob_demo")
         self.check("Login and empty private directories", lambda: self._empty())
         self.check("Nested folders, Unicode and JSON-safe filenames", self._folders)
-        self.check("Text upload/download with SHA-256", self._text)
+        self.check("Text upload/download preserves exact bytes", self._text)
         self.check("Binary file crossing many frames", self._binary)
         self.check("Zero-byte file transfer", self._zero)
         self.check("Repeated directory listing retains all entries", self._repeat_list)
@@ -148,16 +142,14 @@ class Checks:
         self.check("Fragmented and coalesced application frames", self._framing)
         self.check("Oversized frame disconnects only that client", self._oversized_frame)
         self.check("100 MiB upload limit checked before allocation", self._file_limit)
-        self.check("Incorrect SHA-256 and short upload never committed", self._integrity)
+        self.check("Incorrect upload sizes never committed", self._integrity)
         self.check("Interrupted upload cleanup and existing file preservation", self._interruption)
-        self.check("Upload cancel cleans staging and retains session", self._cancel_upload)
-        self.check("Download cancel removes partial local file", self._cancel_download)
         self.check("Eight concurrent clients transfer distinct files", self._parallel)
         self.check("Concurrent non-overwrite commits produce one winner", self._race)
         self.check("Paused transfer does not block another session", self._paused)
         self.check("Moved upload parent is revalidated before commit", self._moved_parent)
         self.check("A second server cannot reuse active storage", self._storage_lock)
-        self.check("TLS rejects an untrusted server certificate", self._untrusted)
+        self.check("Old protocol version is rejected without affecting other clients", self._old_protocol)
         self.check("Logout removes access; another account has a clean session", self._logout)
         self.stop()
         self.check("SQLite stores salted password hashes, not passwords", self._database)
@@ -167,7 +159,7 @@ class Checks:
         self.stop()
 
     def _hello(self, c):
-        assert c.info["server"] == "NetVault" and c.info["tls"] and c.info["protocol"] == 1
+        assert c.info["server"] == "NetVaultSimple" and c.info["transport"] == "tcp" and c.info["protocol"] == 2
 
     def _unauth(self, c):
         for op in (LIST, MKDIR, GET, DELETE):
@@ -214,7 +206,7 @@ class Checks:
         source = self.local("input.txt", self.text)
         self.alice.upload(source, "/private.txt")
         result = self.alice.download("/private.txt", self.folder / "download.txt")
-        assert result["sha256"] == hashlib.sha256(self.text).hexdigest()
+        assert result["size"] == len(self.text)
         assert (self.folder / "download.txt").read_bytes() == self.text
 
     def _binary(self):
@@ -279,17 +271,17 @@ class Checks:
 
     def _framing(self):
         c = self.connect()
-        frame = HEADER.pack(b"NVP1", HELLO, 0, 0)
+        frame = HEADER.pack(b"NVP2", HELLO, 0, 0)
         for byte in frame:
             c.sock.sendall(bytes([byte]))
-        assert json.loads(c._receive(HELLO)[1])["protocol"] == 1
+        assert json.loads(c._receive(HELLO)[1])["protocol"] == 2
         c.sock.sendall(frame + frame)
         for _ in range(2):
             assert c._receive(HELLO)[0] == HELLO
 
     def _oversized_frame(self):
         c = self.connect()
-        c.sock.sendall(HEADER.pack(b"NVP1", HELLO, 0, 1048577))
+        c.sock.sendall(HEADER.pack(b"NVP2", HELLO, 0, 1048577))
         assert not c.sock.recv(1)
         c.close()
         assert self.alice.list()["entries"]
@@ -298,11 +290,12 @@ class Checks:
         expect_error(6, lambda: self.alice.request(PUT, self.put_payload("/huge.bin", b"", size=104857601)))
 
     def _integrity(self):
-        for path, declared_size, declared_hash, data in (("/bad-hash", 3, b"x" * 32, b"abc"), ("/short", 4, hashlib.sha256(b"abc").digest(), b"abc")):
-            self.alice.request(PUT, self.put_payload(path, b"", declared_hash, declared_size))
-            self.alice.request(DATA, data)
-            expect_error(8, lambda: self.alice.request(COMMIT))
-        assert not {"bad-hash", "short"} & {e["name"] for e in self.alice.list()["entries"]}
+        self.alice.request(PUT, self.put_payload("/short", b"", size=4))
+        self.alice.request(DATA, b"abc")
+        expect_error(8, lambda: self.alice.request(COMMIT))
+        self.alice.request(PUT, self.put_payload("/too-much", b"", size=2))
+        expect_error(8, lambda: self.alice.request(DATA, b"abc"))
+        assert not {"short", "too-much"} & {e["name"] for e in self.alice.list()["entries"]}
 
     def _interruption(self):
         c = self.connect("alice_demo")
@@ -316,30 +309,6 @@ class Checks:
         assert not list((self.folder / "data" / "transfers").glob("upload-*"))
         self.alice.download("/private.txt", self.folder / "still-original.txt")
         assert (self.folder / "still-original.txt").read_bytes() == self.text
-
-    def _cancel_upload(self):
-        event = threading.Event()
-        try:
-            self.alice.upload(self.folder / "binary.bin", "/cancel.bin", cancel=event,
-                              progress=lambda n, total: event.set())
-        except TransferCancelled:
-            pass
-        else:
-            raise AssertionError("Transfer was not cancelled")
-        assert "cancel.bin" not in [e["name"] for e in self.alice.list()["entries"]]
-
-    def _cancel_download(self):
-        c = self.connect("alice_demo")
-        event = threading.Event()
-        try:
-            c.download("/binary.bin", self.folder / "cancel-out.bin", cancel=event,
-                       progress=lambda n, total: event.set())
-        except TransferCancelled:
-            pass
-        else:
-            raise AssertionError("Transfer was not cancelled")
-        assert not (self.folder / "cancel-out.bin").exists()
-        assert not list(self.folder.glob(".netvault-*.part"))
 
     def _parallel(self):
         def job(index):
@@ -380,17 +349,12 @@ class Checks:
         c.close()
         assert self.alice.list("/moved")["entries"] == []
 
-    def _untrusted(self):
-        raw = socket.create_connection(("localhost", self.port), timeout=5)
-        try:
-            context = ssl.create_default_context()
-            context.wrap_socket(raw, server_hostname="localhost")
-        except ssl.SSLCertVerificationError:
-            pass
-        else:
-            raise AssertionError("Untrusted certificate was accepted")
-        finally:
-            raw.close()
+    def _old_protocol(self):
+        c = self.connect()
+        c.sock.sendall(HEADER.pack(b"NVP1", HELLO, 0, 0))
+        assert c.sock.recv(1) == b""
+        c.close()
+        assert self.alice.list()["entries"]
 
     def _storage_lock(self):
         duplicate = subprocess.run(self.command, cwd=ROOT, capture_output=True, timeout=15)
@@ -424,7 +388,7 @@ class Checks:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--server", default="bin/server")
+    parser.add_argument("--server", default="bin/server-simple")
     parser.add_argument("--wsl", action="store_true")
     parser.add_argument("--distro", default="docker-desktop")
     args = parser.parse_args()
@@ -437,7 +401,7 @@ def main():
         print(error, file=sys.stderr)
     finally:
         checks.stop()
-        report = {"project": "NetVault", "passed": len(checks.results), "failed": bool(error),
+        report = {"project": "NetVault Simple", "passed": len(checks.results), "failed": bool(error),
                   "checks": checks.results, "error": error, "run": str(checks.folder)}
         (checks.folder / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         (ROOT / "test-results" / "latest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

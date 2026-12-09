@@ -1,53 +1,56 @@
 #include "protocol.h"
-#include <limits.h>
+#include <errno.h>
+#include <sys/socket.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-int nv_read(SSL *ssl, void *data, size_t count) {
+int nv_read(int fd, void *data, size_t count) {
     unsigned char *p=data;
     while(count) {
-        int n=SSL_read(ssl,p,(int)(count>INT_MAX?INT_MAX:count));
+        ssize_t n=recv(fd,p,count,0);
+        if(n<0 && errno==EINTR) continue;
         if(n<=0) return 0;
         p+=n; count-=(size_t)n;
     }
     return 1;
 }
-int nv_write(SSL *ssl, const void *data, size_t count) {
+int nv_write(int fd, const void *data, size_t count) {
     const unsigned char *p=data;
     while(count) {
-        int n=SSL_write(ssl,p,(int)(count>INT_MAX?INT_MAX:count));
+        ssize_t n=send(fd,p,count,MSG_NOSIGNAL);
+        if(n<0 && errno==EINTR) continue;
         if(n<=0) return 0;
         p+=n; count-=(size_t)n;
     }
     return 1;
 }
-int nv_receive(SSL *ssl, Frame *f) {
+int nv_receive(int fd, Frame *f) {
     unsigned char header[16];
     memset(f,0,sizeof(*f));
-    if(!nv_read(ssl,header,sizeof(header)) || memcmp(header,"NVP1",4)) return 0;
+    if(!nv_read(fd,header,sizeof(header)) || memcmp(header,"NVP2",4)) return 0;
     f->op=(uint16_t)((header[4]<<8)|header[5]);
     f->status=(uint16_t)((header[6]<<8)|header[7]);
     for(int i=8;i<16;i++) f->length=(f->length<<8)|header[i];
     if(f->length>NV_FRAME_LIMIT) return 0;
     f->data=malloc((size_t)f->length+1);
     if(!f->data) return 0;
-    if(f->length && !nv_read(ssl,f->data,(size_t)f->length)) { nv_free_frame(f); return 0; }
+    if(f->length && !nv_read(fd,f->data,(size_t)f->length)) { nv_free_frame(f); return 0; }
     f->data[f->length]=0;
     return 1;
 }
 void nv_free_frame(Frame *f) { free(f->data); f->data=NULL; }
-int nv_send(SSL *ssl,uint16_t op,uint16_t status,const void *data,size_t count) {
-    unsigned char h[16]={'N','V','P','1',0}; uint64_t length=count;
+int nv_send(int fd,uint16_t op,uint16_t status,const void *data,size_t count) {
+    unsigned char h[16]={'N','V','P','2',0}; uint64_t length=count;
     h[4]=(unsigned char)(op>>8); h[5]=(unsigned char)op;
     h[6]=(unsigned char)(status>>8); h[7]=(unsigned char)status;
     for(int i=15;i>=8;i--) { h[i]=(unsigned char)length; length>>=8; }
-    return nv_write(ssl,h,sizeof(h)) && (!count || nv_write(ssl,data,count));
+    return nv_write(fd,h,sizeof(h)) && (!count || nv_write(fd,data,count));
 }
-int nv_reply(SSL *ssl,uint16_t op,uint16_t status,const char *message) {
+int nv_reply(int fd,uint16_t op,uint16_t status,const char *message) {
     Json j; json_init(&j); json_add(&j,"{\"message\":"); json_string(&j,message); json_add(&j,"}");
-    int ok=!j.failed && nv_send(ssl,(uint16_t)(op|NV_RESPONSE),status,j.data,j.size);
+    int ok=!j.failed && nv_send(fd,(uint16_t)(op|NV_RESPONSE),status,j.data,j.size);
     json_free(&j); return ok;
 }
 int nv_bytes(Reader *r,void *out,size_t n) {

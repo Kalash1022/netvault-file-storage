@@ -1,4 +1,4 @@
-"""Drive the actual desktop GUI against a real C server; capture real Windows screenshots."""
+"""Drive the actual desktop GUI against the simple C TCP server; capture real Windows screenshots."""
 from pathlib import Path
 import argparse
 import ctypes
@@ -89,7 +89,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wsl", action="store_true")
     parser.add_argument("--distro", default="docker-desktop")
-    parser.add_argument("--server", default="bin/server")
+    parser.add_argument("--server", default="bin/server-simple")
     args = parser.parse_args()
     if sys.platform == "win32":
         ctypes.windll.user32.SetProcessDPIAware()
@@ -104,7 +104,7 @@ def main():
 
     try:
         checks.start()
-        app = NetVaultApp(port=checks.port, certificate=checks.cert)
+        app = NetVaultApp(port=checks.port)
         app.update()
         capture(app, ROOT / "docs" / "images" / "login.png")
         success("Render login screen")
@@ -161,7 +161,6 @@ def main():
     finally:
         if app:
             app.closing = True
-            app.cancel.set()
             app.client.close()
             app.executor.shutdown(wait=False, cancel_futures=True)
             app.destroy()

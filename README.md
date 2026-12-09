@@ -1,119 +1,87 @@
-# NetVault — Ứng dụng lưu trữ file qua mạng
+# NetVault Simple — Lưu trữ file qua mạng
 
-Server **C trên Linux/WSL**, client **Python/Tkinter có giao diện đồ họa**, kết nối TCP qua TLS. Dự án thực hiện các chức năng trong đề tài nhóm: đăng ký, đăng nhập, cấp thư mục riêng, tải file lên/xuống và quản lý file/thư mục con.
+Bản gọn của dự án: **server C + giao diện Python/Tkinter**, dùng socket TCP trực tiếp. Không cần chứng chỉ, không có cầu LAN và không có nút hủy truyền.
 
-## Lấy mã nguồn từ GitHub
+## Chạy trên máy hiện tại
 
-```sh
-git clone https://github.com/Kalash1022/netvault-file-storage.git
-cd netvault-file-storage
-```
+1. Mở **BAT_DAU.cmd** trong thư mục dự án.
+2. Giữ địa chỉ **localhost**, cổng **5550**.
+3. Nhập tên và mật khẩu, bấm **Tạo tài khoản**; nhập lại mật khẩu để xác nhận.
+4. Sau khi đăng nhập, dùng các nút Tải lên, Tải xuống, Tạo thư mục, Đổi tên / Di chuyển và Xóa.
 
-Repo riêng tư cần tài khoản được cấp quyền. Bản clone chứa mã nguồn và tài liệu; không chứa binary `bin/server`, tài khoản, file người dùng hoặc khóa TLS. Trên máy mới, biên dịch server theo phần Linux/Ubuntu bên dưới trước khi chạy. Server sẽ tự tạo chứng chỉ và kho dữ liệu khi khởi động; client ở máy khác cần nhận file `.crt` công khai từ server.
+Có thể mở riêng **CHAY_SERVER.cmd** và **CHAY_CLIENT.cmd**. Mở thêm CHAY_CLIENT.cmd để thử nhiều tài khoản.
 
-## Chạy ngay trên máy Windows hiện tại
+Bản này dùng TCP thuần, dữ liệu trên đường truyền không được mã hóa. Dùng tài khoản thử khi demo trong mạng tin cậy.
 
-1. Mở **`D:\Netdev\project\BAT_DAU.cmd`**. Chương trình mở server C trong WSL `docker-desktop`, sau đó mở giao diện.
-2. Giữ địa chỉ **localhost**, cổng **5500**.
-3. Nhập tên đăng nhập và mật khẩu, chọn **Tạo tài khoản mới**, xác nhận mật khẩu. Tài khoản mới được đăng nhập ngay.
-4. Dùng **+ Thư mục**, **↑ Tải lên**, **↓ Tải xuống**, **Đổi tên / Di chuyển**, **Xóa**. Nhấp đúp để vào thư mục; nút ↑ cạnh đường dẫn để lên thư mục cha.
+## Những chức năng giữ lại
 
-Không cần cài thư viện Python bên ngoài. Máy hiện có Python 3.11/Tkinter và WSL; đã có `bin/server` Linux x86_64 chạy sẵn. Server tự tạo cặp chứng chỉ tại `certs/` nếu cả hai file chưa tồn tại.
+- Đăng ký, đăng nhập, đăng xuất.
+- Mỗi tài khoản có thư mục riêng; server chặn truy cập vượt ra ngoài.
+- Truyền file văn bản, ảnh, PDF, ZIP và file nhị phân.
+- Tạo và mở thư mục con; đổi tên, di chuyển, xóa file và xóa thư mục rỗng.
+- Lưu tài khoản và file sau khi khởi động lại.
+- Nhiều client cùng kết nối; thanh tiến độ khi truyền file.
 
-Nếu muốn mở riêng từng thành phần:
+Tài khoản được lưu trong SQLite, mật khẩu được băm với salt. Giữ cách lưu này để không phải quản lý file tài khoản thủ công.
 
-| File | Công dụng |
-| --- | --- |
-| `CHAY_SERVER.cmd` | Mở server C, cổng 5500; Ctrl+C để dừng |
-| `CHAY_CLIENT.cmd` | Mở thêm một cửa sổ client; có thể mở nhiều lần |
-| `BAT_DAU.cmd` | Khởi động server nếu cần, rồi mở client |
-| `CHAY_KIEM_THU.cmd` | Kiểm thử tích hợp bằng server thật và kết nối TLS thật |
+## Bản cũ và bản mới
 
-Tên đăng nhập phân biệt hoa/thường, dài 3–32 ký tự `A-Z a-z 0-9 _ -`; mật khẩu 8–128 byte UTF-8. Không có tài khoản mặc định hoặc mật khẩu quản trị được cài sẵn.
+| Thành phần | Bản cũ trên main | Bản gọn trên simple-tcp |
+| --- | --- | --- |
+| Kết nối | TCP + TLS | TCP |
+| Cổng mặc định | 5500 | 5550 |
+| Binary trên máy | bin/server | bin/server-simple |
+| Dữ liệu mặc định | data/ | data/simple/ |
+| Chứng chỉ | Có | Không dùng |
 
-## Chức năng đã có
+Thư mục certs và binary cũ có thể vẫn còn trên máy để chạy bản main; bản gọn không đọc chúng. Hai bản dùng kho dữ liệu khác nhau để không làm thay đổi tài khoản/file của nhau.
 
-| Yêu cầu | Thực hiện |
-| --- | --- |
-| Đăng ký tài khoản | SQLite, kiểm tra trùng tên; mật khẩu lưu bằng PBKDF2-HMAC-SHA256 + salt ngẫu nhiên |
-| Đăng nhập/đăng xuất | Phiên gắn với kết nối TLS; đăng xuất xóa trạng thái phiên |
-| Cấp thư mục riêng | Server tạo `data/users/<id>/` khi đăng ký |
-| Chỉ truy cập thư mục được cấp | Chuẩn hóa đường dẫn và mở từng thành phần bằng `openat`/`O_NOFOLLOW`; chặn vượt gốc và symlink |
-| Tải lên/tải xuống | Truyền nhị phân theo khối; có tiến độ, hủy và kiểm tra SHA-256 |
-| Thư mục con | Tạo, xem danh sách, vào/ra thư mục |
-| Thao tác file/thư mục | Đổi tên/di chuyển trong tài khoản, xóa file, xóa thư mục rỗng |
-| Nhiều người dùng | Một pthread cho mỗi kết nối, tối đa 64 client |
-| Lưu dữ liệu | Tài khoản và file giữ lại sau khi server khởi động lại |
+## Mã nguồn cần đọc
 
-Giới hạn hiện tại: 100 MiB/file, 2000 mục trong một danh sách thư mục, đường dẫn dưới 1024 byte. Upload chưa hoàn tất không thay thế file đích. Ghi đè phải được người dùng xác nhận. Hủy download đóng phiên để không giữ các frame chưa đọc; đăng nhập lại để tiếp tục.
+- **src/server.c**: mở socket, tạo luồng cho client, xử lý các lệnh và truyền file.
+- **src/storage.c**: tài khoản SQLite và thư mục riêng.
+- **src/protocol.c**: đọc/ghi đủ một thông điệp TCP.
+- **client/protocol.py**: gửi lệnh từ Python đến server.
+- **client/app.py**: giao diện đăng nhập và quản lý file.
 
-## Cấu trúc dự án
+GUI chạy mạng trong một worker thread nên vẫn phản hồi khi truyền file.
 
-```text
-project/
-  src/server.c           TCP/TLS, pthread, phiên đăng nhập, truyền file
-  src/storage.c          SQLite, mật khẩu, thư mục riêng, kiểm tra đường dẫn
-  src/protocol.c         Đọc/ghi frame, mã hóa JSON phản hồi
-  client/app.py          Giao diện Tkinter tiếng Việt
-  client/protocol.py     Kết nối TLS và API client
-  scripts/launch.py      Khởi động thuận tiện trên máy Windows hiện tại
-  scripts/lan_bridge.py  Cầu TCP tùy chọn cho WSL khi demo qua LAN
-  tests/                Kiểm thử server, GUI và cầu LAN
-  samples/              File mẫu để tải lên
-  docs/                 Thiết kế, giao thức, kịch bản demo, kết quả và ảnh thật
-  bin/server            File thực thi Linux x86_64 chạy sẵn
-  certs/                Chứng chỉ công khai và khóa riêng do server tạo
-  data/                 Dữ liệu thật được tạo khi chạy; không đưa vào Git
-```
+## Biên dịch trên Ubuntu/Linux
 
-## Biên dịch trên Linux/Ubuntu
+Cài công cụ nếu chưa có:
 
-```sh
-sudo apt update
+~~~sh
 sudo apt install build-essential libssl-dev libsqlite3-dev python3-tk
 make
-./bin/server --port 5500
-```
+./bin/server-simple --port 5550
+~~~
 
-Terminal khác, tại gốc dự án:
+Gói libssl-dev chỉ cung cấp libcrypto để băm mật khẩu; server không dùng TLS. File Makefile liên kết libcrypto và SQLite, không liên kết libssl.
 
-```sh
-python3 client/app.py --host localhost --port 5500
-```
+Terminal khác:
 
-Makefile dùng GCC C11, pthread, OpenSSL và SQLite. File Linux chạy sẵn trên máy hiện tại được biên dịch tĩnh bằng **TCC 0.9.28rc + musl, OpenSSL 3.5.10 và SQLite 3.53.4**, đã chạy kiểm thử trong WSL. Không khẳng định đã chạy GCC trên máy này. Nếu mất quyền thực thi khi sao chép: `chmod +x bin/server`.
+~~~sh
+python3 client/app.py --host localhost --port 5550
+~~~
 
-Các gói dựng bản chạy sẵn chỉ được đặt trong môi trường tạm rồi dọn; không cài vào distro Docker Desktop. Để làm việc C thường xuyên, nhóm nên dùng Ubuntu/WSL Ubuntu có GCC/Make như các lệnh trên. Có thể đổi tên distro trong các `.cmd` nếu chuyển môi trường.
+File Linux x86_64 chạy sẵn trên máy hiện tại được biên dịch tĩnh bằng TCC/musl. Khi clone mã nguồn từ Git, chạy make để tạo binary; binary, dữ liệu người dùng và công cụ tạm không được đưa vào Git.
 
-## Kiểm thử và demo
+## Kiểm tra và đọc thêm
 
 Windows hiện tại:
 
-```powershell
+~~~powershell
 py tests/integration.py --wsl
 py tests/gui_smoke.py --wsl
-py tests/bridge_smoke.py --wsl
-```
+~~~
 
-Linux có desktop:
+Hoặc mở CHAY_KIEM_THU.cmd. Bộ kiểm tra tự tạo server, cổng và dữ liệu thử riêng.
 
-```sh
-make test
-python3 tests/gui_smoke.py
-python3 tests/bridge_smoke.py
-```
-
-`integration.py` tự mở server trên cổng tạm, dùng dữ liệu thử riêng và dừng server sau kiểm tra. `gui_smoke.py` cần desktop hiển thị; thao tác giao diện thật với server thật, tự cung cấp giá trị cho hộp thoại. Hai ảnh `docs/images/` là ảnh chụp cửa sổ thật từ lần kiểm tra GUI. Chưa kiểm thử trên hai máy vật lý khác nhau; cầu TCP đã được kiểm tra trên máy hiện tại.
-
-- [Kịch bản demo và chạy trên hai máy](docs/DEMO.md)
-- [Thiết kế và giải thích để trình bày](docs/THIET_KE.md)
-- [Đặc tả giao thức](docs/GIAO_THUC.md)
+- [Demo và xử lý lỗi](docs/DEMO.md)
+- [Giải thích thiết kế](docs/THIET_KE.md)
+- [Giao thức TCP](docs/GIAO_THUC.md)
 - [Kết quả kiểm thử](docs/KET_QUA_KIEM_THU.md)
 
-## Lưu ý vận hành
+Giới hạn: 100 MiB/file, 2000 mục/thư mục, đường dẫn dưới 1024 byte, tối đa 64 kết nối. Server chỉ xóa thư mục rỗng. Một phiên không hoạt động có thể bị đóng sau 2 phút.
 
-Server cần quyền ghi vào `data/`; chỉ một server được mở cùng một thư mục dữ liệu. Khi khởi động, server dọn các upload tạm còn sót. Dừng server trước khi sao lưu toàn bộ `data/`; không sửa SQLite bằng công cụ Windows trong khi server Linux đang dùng nó.
-
-Chỉ chia sẻ `certs/server.crt` với máy client. Giữ `server.key` và `data/` trên máy server; `.gitignore` đã loại chúng cùng dữ liệu kiểm thử khỏi Git. Client kiểm tra đúng chứng chỉ và đúng hostname/IP, không tắt xác minh TLS.
-
-Đây là phiên bản đồ án: chưa có khôi phục mật khẩu, quota tổng cho từng tài khoản, quản trị người dùng hoặc giới hạn thử mật khẩu theo IP. Phiên không hoạt động có thể hết hạn sau 5 phút; mỗi kết nối đóng sau 5 lần đăng nhập sai. Các giới hạn này được ghi rõ để nhóm trình bày đúng phạm vi thực hiện.
+File tải lên được ghi tạm, chỉ công bố khi nhận đủ số byte; mất kết nối không làm thay thế file đích cũ. Bản gọn không tính SHA-256 riêng cho file và không hỗ trợ tiếp tục/hủy truyền.

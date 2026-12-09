@@ -2,7 +2,6 @@
 #define NETVAULT_PROTOCOL_H
 #include <stddef.h>
 #include <stdint.h>
-#include <openssl/ssl.h>
 
 #define NV_FRAME_LIMIT (1024U * 1024U)
 #define NV_CHUNK 65536U
@@ -18,12 +17,12 @@ enum { NV_OK=0, NV_BAD_REQUEST=1, NV_UNAUTHORIZED=2, NV_FORBIDDEN=3,
 typedef struct { uint16_t op, status; uint64_t length; unsigned char *data; } Frame;
 typedef struct { const unsigned char *data; size_t size, offset; } Reader;
 typedef struct { char *data; size_t size, capacity; int failed; } Json;
-int nv_read(SSL *ssl, void *data, size_t count);
-int nv_write(SSL *ssl, const void *data, size_t count);
-int nv_receive(SSL *ssl, Frame *frame);
+int nv_read(int fd, void *data, size_t count);
+int nv_write(int fd, const void *data, size_t count);
+int nv_receive(int fd, Frame *frame);
 void nv_free_frame(Frame *frame);
-int nv_send(SSL *ssl, uint16_t op, uint16_t status, const void *data, size_t count);
-int nv_reply(SSL *ssl, uint16_t op, uint16_t status, const char *message);
+int nv_send(int fd, uint16_t op, uint16_t status, const void *data, size_t count);
+int nv_reply(int fd, uint16_t op, uint16_t status, const char *message);
 int nv_string(Reader *reader, char *out, size_t capacity);
 int nv_u64(Reader *reader, uint64_t *value);
 int nv_bytes(Reader *reader, void *out, size_t length);
