@@ -1,0 +1,103 @@
+LE QUANG LOI - 20235767 | HW8 INTEGRATION CHECKS
+
+HW8 BAI 2
+PASS: invalid IPv4 259.12.34.12 matches the PDF
+PASS: abbreviated/out-of-range IPv4 forms are rejected
+INPUT: localhost -> Official IP: 127.0.0.1
+INPUT: 127.0.0.1 -> Official name: localhost
+PASS: actual system forward/reverse resolution of localhost
+PASS: empty/oversized/NUL/malformed UDP queries are handled
+PASS: burst of 8 UDP clients is drained despite coalesced SIGIO signals
+PASS: repeated idle-to-active SIGIO wakeups
+TEST FIXTURE ONLY: lequangloi20235767.test -> Official IP: 203.0.113.76 / Alias IP: / 203.0.113.77
+PASS: personalized hosts fixture and multiple unique IPv4 addresses
+PASS: real connected UDP SIGIO client loops and exits on empty line
+LIVE DNS INPUT: google.com
+LIVE DNS OUTPUT: Official IP: 142.250.197.238
+LIVE DNS INPUT: lequangloi20235767.invalid
+LIVE DNS OUTPUT: Not found information
+LIVE DNS INPUT: 126.58.99.199
+LIVE DNS OUTPUT: Official name: softbank126058099199.bbtec.net
+PASS: real DNS queries complete; values recorded without hard-coded expected IPs
+PASS: server actually received SIGIO notifications
+
+--- REAL CLIENT ---
+Le Quang Loi - 20235767 | HW8 Bai 2 UDP SIGIO client
+Enter domain/IPv4; empty line exits. DNS results depend on the current network.
+Input: Official IP: 127.0.0.1
+Input: Official name: localhost
+Input: IP Address is invalid
+Input: 
+--- REAL SERVER ---
+Le Quang Loi - 20235767 | HW8 Bai 2 UDP SIGIO server | port 15812
+F_SETOWN + O_NONBLOCK + O_ASYNC enabled; SIGIO wakes the receive loop.
+SIGIO received
+Query bytes=12 -> IP Address is invalid
+SIGIO received
+Query bytes=5 -> IP Address is invalid
+SIGIO received
+Query bytes=9 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=6 -> IP Address is invalid
+SIGIO received
+Query bytes=10 -> IP Address is invalid
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official name: localhost
+SIGIO received
+Query bytes=0 -> Not found information
+SIGIO received
+Query bytes=7 -> Not found information
+SIGIO received
+Query bytes=254 -> Not found information
+SIGIO received
+Query bytes=8 -> Not found information
+SIGIO received
+Query bytes=9 -> Not found information
+SIGIO received
+Query bytes=9 -> Not found information
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=11 -> IP Address is invalid
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=23 -> Official IP: 203.0.113.76
+Alias IP:
+203.0.113.77
+SIGIO received
+Query bytes=9 -> Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -> Official name: localhost
+SIGIO received
+Query bytes=12 -> IP Address is invalid
+SIGIO received
+Query bytes=10 -> Official IP: 142.250.197.238
+SIGIO received
+Query bytes=26 -> Not found information
+SIGIO received
+Query bytes=13 -> Official name: softbank126058099199.bbtec.net
+

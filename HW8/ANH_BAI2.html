@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>HW8 Bài 2 – Lê Quang Lợi 20235767</title>
+<style>body{max-width:1100px;margin:30px auto;padding:0 20px;background:#f5f7fa;color:#18283a;font:17px/1.6 system-ui}section{padding:20px;background:white;margin:20px 0;border-radius:8px}img{max-width:100%;height:auto}pre{background:#101820;color:#eff6ff;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}</style>
+<h1>IT4062 – HW8 Bài 2</h1><p><strong>Lê Quang Lợi – MSSV 20235767</strong><br>UDP signal-driven I/O bằng F_SETOWN, O_ASYNC và SIGIO. DNS là dữ liệu tại thời điểm chạy.</p>
+<section><h2>Ảnh chụp Input / Output</h2><p>Ảnh chụp thật cửa sổ CMD chạy demo qua WSL; script cung cấp input và chạy các file server/client thật.</p>
+<img src="anh_HW8_Bai2_LeQuangLoi_20235767.png" alt="Ảnh chạy HW8 Bài 2 của Lê Quang Lợi 20235767"></section>
+<section><h2>10 nhóm kiểm tra đạt</h2>
+<p>Log thu từ lần chạy trong Linux. Hai binary được biên dịch tĩnh bằng TCC 0.9.28rc + musl; Makefile dùng GCC.</p>
+<p>Trong Bài 2, TEST FIXTURE ONLY là tên .test được thêm CHỈ vào hosts của môi trường kiểm tra tạm để kiểm tra nhiều IP. LIVE DNS là kết quả resolver thực. Ảnh demo dùng hệ thống WSL thật.</p>
+<pre>LE QUANG LOI - 20235767 | HW8 INTEGRATION CHECKS
+
+HW8 BAI 2
+PASS: invalid IPv4 259.12.34.12 matches the PDF
+PASS: abbreviated/out-of-range IPv4 forms are rejected
+INPUT: localhost -&gt; Official IP: 127.0.0.1
+INPUT: 127.0.0.1 -&gt; Official name: localhost
+PASS: actual system forward/reverse resolution of localhost
+PASS: empty/oversized/NUL/malformed UDP queries are handled
+PASS: burst of 8 UDP clients is drained despite coalesced SIGIO signals
+PASS: repeated idle-to-active SIGIO wakeups
+TEST FIXTURE ONLY: lequangloi20235767.test -&gt; Official IP: 203.0.113.76 / Alias IP: / 203.0.113.77
+PASS: personalized hosts fixture and multiple unique IPv4 addresses
+PASS: real connected UDP SIGIO client loops and exits on empty line
+LIVE DNS INPUT: google.com
+LIVE DNS OUTPUT: Official IP: 142.250.197.238
+LIVE DNS INPUT: lequangloi20235767.invalid
+LIVE DNS OUTPUT: Not found information
+LIVE DNS INPUT: 126.58.99.199
+LIVE DNS OUTPUT: Official name: softbank126058099199.bbtec.net
+PASS: real DNS queries complete; values recorded without hard-coded expected IPs
+PASS: server actually received SIGIO notifications
+
+--- REAL CLIENT ---
+Le Quang Loi - 20235767 | HW8 Bai 2 UDP SIGIO client
+Enter domain/IPv4; empty line exits. DNS results depend on the current network.
+Input: Official IP: 127.0.0.1
+Input: Official name: localhost
+Input: IP Address is invalid
+Input: 
+--- REAL SERVER ---
+Le Quang Loi - 20235767 | HW8 Bai 2 UDP SIGIO server | port 15812
+F_SETOWN + O_NONBLOCK + O_ASYNC enabled; SIGIO wakes the receive loop.
+SIGIO received
+Query bytes=12 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=5 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=9 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=6 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=10 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official name: localhost
+SIGIO received
+Query bytes=0 -&gt; Not found information
+SIGIO received
+Query bytes=7 -&gt; Not found information
+SIGIO received
+Query bytes=254 -&gt; Not found information
+SIGIO received
+Query bytes=8 -&gt; Not found information
+SIGIO received
+Query bytes=9 -&gt; Not found information
+SIGIO received
+Query bytes=9 -&gt; Not found information
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=11 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=23 -&gt; Official IP: 203.0.113.76
+Alias IP:
+203.0.113.77
+SIGIO received
+Query bytes=9 -&gt; Official IP: 127.0.0.1
+SIGIO received
+Query bytes=9 -&gt; Official name: localhost
+SIGIO received
+Query bytes=12 -&gt; IP Address is invalid
+SIGIO received
+Query bytes=10 -&gt; Official IP: 142.250.197.238
+SIGIO received
+Query bytes=26 -&gt; Not found information
+SIGIO received
+Query bytes=13 -&gt; Official name: softbank126058099199.bbtec.net
+
+</pre></section><p>Hướng dẫn: HUONG_DAN.md. Chạy lại và chụp: CHUP_ANH_BAI2.cmd.</p></html>

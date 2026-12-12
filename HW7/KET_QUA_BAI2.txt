@@ -1,0 +1,82 @@
+LE QUANG LOI - 20235767 | HW7 BAI 2 | TCP select()
+Rule: 1 session/client; same account on many clients; lock on wrong password #4.
+Input account: LeQuangLoi20235767 / Loi20235767
+PASS: logout before login is rejected
+PASS: same account logged in on two simultaneous clients
+PASS: each client can hold only one authenticated account
+PASS: logout is local to one client; login again succeeds
+PASS: nonexistent and initially locked accounts
+PASS: fragmented TCP command, CRLF, and coalesced commands
+PASS: malformed, oversized, and embedded-NUL requests; parser recovers
+PASS: incomplete request does not block another client
+PASS: nonreading client with pipelined requests does not block others
+PASS: 8 concurrent login/logout clients
+PASS: correct login after 3 failures resets the failure counter
+Input: demo20235767 / wrong, client #1 -> ERR WRONG_PASSWORD 1/4
+Input: demo20235767 / wrong, client #2 -> ERR WRONG_PASSWORD 2/4
+Input: demo20235767 / wrong, client #3 -> ERR WRONG_PASSWORD 3/4
+Input: demo20235767 / wrong, client #4 -> ERR ACCOUNT_LOCKED
+PASS: failures accumulate across clients; 4th failure locks and saves Status=0
+PASS: graceful QUIT response and connection close
+PASS: locked status survives server restart; other account remains active
+PASS: real interactive client login/logout
+
+--- REAL CLIENT OUTPUT ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select-server client
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: User ID: Password: Login successful: LeQuangLoi20235767
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: Logout successful
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: 
+--- PERSISTED ACCOUNT FILE ---
+LeQuangLoi20235767 Loi20235767 1
+demo20235767 demo123 0
+reset20235767 reset123 1
+locked20235767 locked123 0
+
+--- SERVER RUN 1 ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select() server | port 15773
+Loaded 4 accounts; wrong password #4 locks the account.
+Login fd=4: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=4: reset20235767
+Logout fd=4: reset20235767
+Logout fd=5: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Login fd=7: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=8: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=6: LeQuangLoi20235767
+Logout fd=7: LeQuangLoi20235767
+Logout fd=5: LeQuangLoi20235767
+Logout fd=6: LeQuangLoi20235767
+Logout fd=8: LeQuangLoi20235767
+Login fd=9: LeQuangLoi20235767
+Login fd=10: LeQuangLoi20235767
+Logout fd=10: LeQuangLoi20235767
+Logout fd=9: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=4: reset20235767
+Logout fd=4: reset20235767
+LOCKED: demo20235767 after 4 wrong passwords; saved Status=0
+--- SERVER RUN 2 ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select() server | port 15773
+Loaded 4 accounts; wrong password #4 locks the account.
+Login fd=4: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767

@@ -1,0 +1,104 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>HW8 Bài 1 – Lê Quang Lợi 20235767</title>
+<style>body{max-width:1100px;margin:30px auto;padding:0 20px;background:#f5f7fa;color:#18283a;font:17px/1.6 system-ui}section{padding:20px;background:white;margin:20px 0;border-radius:8px}img{max-width:100%;height:auto}pre{background:#101820;color:#eff6ff;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}</style>
+<h1>IT4062 – HW8 Bài 1</h1><p><strong>Lê Quang Lợi – MSSV 20235767</strong><br>TCP non-blocking, writev() ở server và readv() ở client.</p>
+<section><h2>Ảnh chụp Input / Output</h2><p>Ảnh chụp thật cửa sổ CMD chạy demo qua WSL; script cung cấp input và chạy các file server/client thật.</p>
+<img src="anh_HW8_Bai1_LeQuangLoi_20235767.png" alt="Ảnh chạy HW8 Bài 1 của Lê Quang Lợi 20235767"></section>
+<section><h2>10 nhóm kiểm tra đạt</h2>
+<p>Log thu từ lần chạy trong Linux. Hai binary được biên dịch tĩnh bằng TCC 0.9.28rc + musl; Makefile dùng GCC.</p>
+<p>Trong Bài 2, TEST FIXTURE ONLY là tên .test được thêm CHỈ vào hosts của môi trường kiểm tra tạm để kiểm tra nhiều IP. LIVE DNS là kết quả resolver thực. Ảnh demo dùng hệ thống WSL thật.</p>
+<pre>LE QUANG LOI - 20235767 | HW8 INTEGRATION CHECKS
+
+HW8 BAI 1
+INPUT: 1ab23c -&gt; OUTPUT: 123 / abc
+INPUT: 123 -&gt; OUTPUT: 123
+INPUT: abc -&gt; OUTPUT: abc
+INPUT: 123abc# -&gt; OUTPUT: Error
+INPUT: LeQuangLoi20235767 -&gt; OUTPUT: 20235767 / LeQuangLoi
+PASS: all four PDF examples and personalized input
+PASS: invalid whitespace/NUL/UTF-8 bytes return Error; connection stays usable
+PASS: maximum 4096-byte mixed and single-type strings
+PASS: request header/payload fragmented into individual bytes
+PASS: multiple requests coalesced in one TCP send
+PASS: 8 clients finish while another stalls mid-header
+PASS: client that does not read responses does not block another client
+PASS: oversized wire length is rejected and closed
+PASS: real nonblocking/readv client repeats requests and exits on empty input
+PASS: client handles response fragments crossing readv iovec boundaries
+
+--- REAL CLIENT ---
+Le Quang Loi - 20235767 | HW8 Bai 1 nonblocking TCP readv() client
+Enter letters/digits only; empty line exits (maximum 4096 bytes).
+Input: 123
+abc
+Input: 123
+Input: abc
+Input: Error
+Input: 20235767
+LeQuangLoi
+Input: 
+--- REAL SERVER ---
+Le Quang Loi - 20235767 | HW8 Bai 1 nonblocking TCP writev() server | port 15811
+writev fd=4: OK; digits=3, letters=3
+writev fd=4: OK; digits=3, letters=0
+writev fd=4: OK; digits=0, letters=3
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: OK; digits=8, letters=10
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: OK; digits=3, letters=2
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=4096, letters=0
+writev fd=4: OK; digits=0, letters=4096
+writev fd=4: OK; digits=3, letters=3
+writev fd=4: OK; digits=1, letters=1
+writev fd=4: OK; digits=1, letters=1
+writev fd=5: OK; digits=1, letters=6
+writev fd=7: OK; digits=1, letters=6
+writev fd=9: OK; digits=1, letters=6
+writev fd=6: OK; digits=1, letters=6
+writev fd=8: OK; digits=1, letters=6
+writev fd=10: OK; digits=1, letters=6
+writev fd=7: OK; digits=1, letters=6
+writev fd=6: OK; digits=1, letters=6
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=5: OK; digits=1, letters=1
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: OK; digits=2048, letters=2048
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: OK; digits=3, letters=3
+writev fd=4: OK; digits=3, letters=0
+writev fd=4: OK; digits=0, letters=3
+writev fd=4: Error; digits=0, letters=0
+writev fd=4: OK; digits=8, letters=10
+
+</pre></section><p>Hướng dẫn: HUONG_DAN.md. Chạy lại và chụp: CHUP_ANH_BAI1.cmd.</p></html>

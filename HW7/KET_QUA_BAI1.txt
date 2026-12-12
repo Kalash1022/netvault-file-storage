@@ -1,0 +1,69 @@
+LE QUANG LOI - 20235767 | HW7 BAI 1 | TCP + poll()
+INPUT : Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+KEY   : 3
+OUTPUT: Oh Txdqj Orl 20235767: Khoor, Cheud! ABC def abc.
+PASS: fragmented TCP headers and personalized Caesar encryption
+DECRYPTED: Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+PASS: Caesar decryption restores the original file
+PASS: empty input file
+PASS: binary file, 204800 bytes
+PASS: full protocol payload, Length=65535
+PASS: slow/incomplete client does not block another client
+PASS: slow response reader does not block another client
+PASS: 8 simultaneous TCP clients through the poll() server
+PASS: invalid operation receives the protocol error frame
+PASS: out-of-range and malformed keys return Opcode=3, Length=0
+PASS: interactive client creates encrypted and decrypted output files
+PASS: server removes per-request temporary files
+
+--- CLIENT ENCRYPT ---
+Le Quang Loi - 20235767 | HW7 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful encryption. Output: output/Le Quang Loi 20235767.txt.enc
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice:
+
+--- CLIENT DECRYPT ---
+Le Quang Loi - 20235767 | HW7 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful decryption. Output: output/Le Quang Loi 20235767.txt.enc.dec
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice:
+
+--- SERVER LOG ---
+Le Quang Loi - 20235767 | HW7 Bai 1 poll() server | port 15771
+Request 1: completed
+Request 2: completed
+Request 3: completed
+Request 4: completed
+Request 5: completed
+Request 7: completed
+Request 6: failed or disconnected
+Request 9: completed
+Request 8: failed or disconnected
+Request 10: completed
+Request 11: completed
+Request 12: completed
+Request 13: completed
+Request 15: completed
+Request 14: completed
+Request 16: completed
+Request 17: completed
+Request 18: failed or disconnected
+Request 19: failed or disconnected
+Request 20: failed or disconnected
+Request 21: failed or disconnected
+Request 22: completed
+Request 23: completed

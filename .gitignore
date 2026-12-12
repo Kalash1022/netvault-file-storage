@@ -14,3 +14,10 @@ __pycache__/
 **/client
 *.log
 .env*
+
+# Keep existing homework submission archives on the homework branch.
+!/LeQuangLoi_20235767_HW7.zip
+!/LeQuangLoi_20235767_HW7_Bai2.zip
+!/LeQuangLoi_20235767_HW8.zip
+!/LeQuangLoi_20235767_HW8_Bai1.zip
+!/LeQuangLoi_20235767_HW8_Bai2.zip

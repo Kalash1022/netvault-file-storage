@@ -1,0 +1,6 @@
+localhost
+127.0.0.1
+google.com
+lequangloi20235767.invalid
+259.12.34.12
+

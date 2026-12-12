@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>HW7 Bài 1 - Lê Quang Lợi 20235767</title>
+<style>
+body{max-width:1100px;margin:30px auto;padding:0 20px;font:17px/1.6 system-ui;background:#f5f7fa;color:#172331}
+h1{font-size:28px}img{max-width:100%;height:auto;border:1px solid #c5cbd3}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;background:#101820;color:#eff6ff;font:14px/1.5 Consolas,monospace}
+section{padding:20px;background:white;margin:20px 0;border-radius:8px}
+</style>
+<h1>IT4062 - HW7 Bài 1</h1>
+<p><strong>Lê Quang Lợi - MSSV 20235767</strong><br>TCP gửi file Caesar, server sử dụng poll() POSIX trên Linux/WSL.</p>
+<section><h2>Ảnh chụp Input / Output</h2>
+<p>Ảnh chụp thật cửa sổ CMD chạy server và client qua WSL. Script tự nhập khóa 3 và file mẫu mang tên/MSSV.</p>
+<img src="anh_HW7_Bai1_LeQuangLoi_20235767.png" alt="Cửa sổ chạy demo thật HW7 Bài 1 của Lê Quang Lợi 20235767"></section>
+<section><h2>12 nhóm kiểm tra đạt</h2>
+<p>Log thu trực tiếp từ chương trình kiểm tra trên Linux. Hai file thực thi được biên dịch tĩnh bằng TCC 0.9.28rc; Makefile đi kèm dùng GCC.</p>
+<p>Các ca opcode/khóa sai và ngắt kết nối chủ động tạo ra dòng failed or disconnected trong log server.</p>
+<pre>LE QUANG LOI - 20235767 | HW7 BAI 1 | TCP + poll()
+INPUT : Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+KEY   : 3
+OUTPUT: Oh Txdqj Orl 20235767: Khoor, Cheud! ABC def abc.
+PASS: fragmented TCP headers and personalized Caesar encryption
+DECRYPTED: Le Quang Loi 20235767: Hello, Zebra! XYZ abc xyz.
+PASS: Caesar decryption restores the original file
+PASS: empty input file
+PASS: binary file, 204800 bytes
+PASS: full protocol payload, Length=65535
+PASS: slow/incomplete client does not block another client
+PASS: slow response reader does not block another client
+PASS: 8 simultaneous TCP clients through the poll() server
+PASS: invalid operation receives the protocol error frame
+PASS: out-of-range and malformed keys return Opcode=3, Length=0
+PASS: interactive client creates encrypted and decrypted output files
+PASS: server removes per-request temporary files
+
+--- CLIENT ENCRYPT ---
+Le Quang Loi - 20235767 | HW7 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful encryption. Output: output/Le Quang Loi 20235767.txt.enc
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice:
+
+--- CLIENT DECRYPT ---
+Le Quang Loi - 20235767 | HW7 Bai 1 TCP Caesar client
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice: Caesar key (0-25): Input file path: Successful decryption. Output: output/Le Quang Loi 20235767.txt.enc.dec
+
+1. Encrypt file
+2. Decrypt file
+3. Exit
+Your choice:
+
+--- SERVER LOG ---
+Le Quang Loi - 20235767 | HW7 Bai 1 poll() server | port 15771
+Request 1: completed
+Request 2: completed
+Request 3: completed
+Request 4: completed
+Request 5: completed
+Request 7: completed
+Request 6: failed or disconnected
+Request 9: completed
+Request 8: failed or disconnected
+Request 10: completed
+Request 11: completed
+Request 12: completed
+Request 13: completed
+Request 15: completed
+Request 14: completed
+Request 16: completed
+Request 17: completed
+Request 18: failed or disconnected
+Request 19: failed or disconnected
+Request 20: failed or disconnected
+Request 21: failed or disconnected
+Request 22: completed
+Request 23: completed
+</pre></section>
+<p>Hướng dẫn chạy: HUONG_DAN.md. Chạy và chụp lại: CHUP_ANH_BAI1.cmd.</p>
+</html>

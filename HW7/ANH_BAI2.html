@@ -1,0 +1,92 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<title>HW7 Bài 2 – Lê Quang Lợi 20235767</title>
+<style>body{max-width:1100px;margin:30px auto;padding:0 20px;font:17px/1.6 system-ui;color:#18283a;background:#f5f7fa}
+img{max-width:100%;height:auto} pre{background:#101820;color:#eff6ff;padding:20px;white-space:pre-wrap;font:14px/1.5 Consolas,monospace}section{padding:20px;background:white;margin:20px 0;border-radius:8px}</style>
+<h1>HW7 Bài 2 – TCP select()</h1><p><strong>Lê Quang Lợi – MSSV 20235767</strong></p>
+<section><h2>Ảnh chụp chạy thật</h2>
+<p>Server và hai client chạy thật qua WSL; script cung cấp đầu vào tự động. Ảnh thể hiện cùng tài khoản trên hai kết nối, mỗi client một phiên và khóa ở lần sai thứ tư.</p>
+<img src="anh_HW7_Bai2_LeQuangLoi_20235767.png" alt="Kết quả chạy thật của Lê Quang Lợi 20235767"></section>
+<section><h2>15 nhóm kiểm tra đạt</h2><p>Log từ chương trình kiểm tra TCP, các phiên đăng nhập, lệnh chia/gộp, client chậm và trạng thái khóa sau khi server khởi động lại.</p>
+<pre>LE QUANG LOI - 20235767 | HW7 BAI 2 | TCP select()
+Rule: 1 session/client; same account on many clients; lock on wrong password #4.
+Input account: LeQuangLoi20235767 / Loi20235767
+PASS: logout before login is rejected
+PASS: same account logged in on two simultaneous clients
+PASS: each client can hold only one authenticated account
+PASS: logout is local to one client; login again succeeds
+PASS: nonexistent and initially locked accounts
+PASS: fragmented TCP command, CRLF, and coalesced commands
+PASS: malformed, oversized, and embedded-NUL requests; parser recovers
+PASS: incomplete request does not block another client
+PASS: nonreading client with pipelined requests does not block others
+PASS: 8 concurrent login/logout clients
+PASS: correct login after 3 failures resets the failure counter
+Input: demo20235767 / wrong, client #1 -&gt; ERR WRONG_PASSWORD 1/4
+Input: demo20235767 / wrong, client #2 -&gt; ERR WRONG_PASSWORD 2/4
+Input: demo20235767 / wrong, client #3 -&gt; ERR WRONG_PASSWORD 3/4
+Input: demo20235767 / wrong, client #4 -&gt; ERR ACCOUNT_LOCKED
+PASS: failures accumulate across clients; 4th failure locks and saves Status=0
+PASS: graceful QUIT response and connection close
+PASS: locked status survives server restart; other account remains active
+PASS: real interactive client login/logout
+
+--- REAL CLIENT OUTPUT ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select-server client
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: User ID: Password: Login successful: LeQuangLoi20235767
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: Logout successful
+
+1. Log in
+2. Log out
+3. Exit
+Your choice: 
+--- PERSISTED ACCOUNT FILE ---
+LeQuangLoi20235767 Loi20235767 1
+demo20235767 demo123 0
+reset20235767 reset123 1
+locked20235767 locked123 0
+
+--- SERVER RUN 1 ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select() server | port 15773
+Loaded 4 accounts; wrong password #4 locks the account.
+Login fd=4: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=4: reset20235767
+Logout fd=4: reset20235767
+Logout fd=5: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Login fd=7: LeQuangLoi20235767
+Login fd=5: LeQuangLoi20235767
+Login fd=8: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=6: LeQuangLoi20235767
+Logout fd=7: LeQuangLoi20235767
+Logout fd=5: LeQuangLoi20235767
+Logout fd=6: LeQuangLoi20235767
+Logout fd=8: LeQuangLoi20235767
+Login fd=9: LeQuangLoi20235767
+Login fd=10: LeQuangLoi20235767
+Logout fd=10: LeQuangLoi20235767
+Logout fd=9: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+Login fd=4: reset20235767
+Logout fd=4: reset20235767
+LOCKED: demo20235767 after 4 wrong passwords; saved Status=0
+--- SERVER RUN 2 ---
+Le Quang Loi - 20235767 | HW7 Bai 2 TCP select() server | port 15773
+Loaded 4 accounts; wrong password #4 locks the account.
+Login fd=4: LeQuangLoi20235767
+Login fd=4: LeQuangLoi20235767
+Logout fd=4: LeQuangLoi20235767
+</pre></section><p>Hướng dẫn: HUONG_DAN_BAI2.md. Chụp lại: CHUP_ANH_BAI2.cmd.</p></html>
