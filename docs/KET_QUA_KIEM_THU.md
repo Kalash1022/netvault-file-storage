@@ -1,73 +1,28 @@
-# Kiểm thử NetVault Simple
+# Kiểm thử NetVault Simple — 23/12/2026
 
-Ngày 09/12/2026: kiểm tra C server TCP chạy trong WSL và giao diện Tkinter trên Windows.
+Kiểm thử trên Windows 11 với server C x86-64 biên dịch bằng GCC 15.2.0/musl, chạy trong WSL `docker-desktop`; client Python 3.11/Tkinter trên Windows. Các bài test dùng thư mục dữ liệu và cổng riêng.
 
-- 32 nhóm kiểm thử tích hợp: PASS.
-- 10 thao tác trên giao diện thật: PASS.
-- Binary Linux x86_64 được biên dịch tĩnh bằng TCC/musl; Makefile dùng GCC.
-- Mỗi lần kiểm tra dùng kho dữ liệu/cổng riêng, không sửa dữ liệu mặc định hoặc bản TLS cũ.
+| Phạm vi | Kết quả |
+| --- | --- |
+| Kiểm thử tích hợp client/server | 32/32 nhóm PASS |
+| Thao tác giao diện Tkinter | 10/10 PASS |
+| Kiểm thử đồng thời | 24 client, mỗi client 5 vòng; 120 upload + 120 download, so sánh byte, PASS |
+| Số luồng server tại điểm chờ đồng thời | 26 (24 client thử tải, 1 kết nối quản lý thử nghiệm và 1 luồng chính) |
+| Thời gian bài thử đồng thời | 8,64 giây cho lần chạy đã ghi nhận; không phải benchmark hiệu năng |
+| Tên thành phần đường dẫn | 255 byte được chấp nhận; 256 byte bị từ chối, PASS |
 
-## Server
+32 nhóm bao gồm đăng ký/đăng nhập/đăng xuất; cô lập tài khoản; thư mục lồng nhau; các file rỗng, văn bản và nhị phân; đổi tên/xóa; xử lý đường dẫn sai và symlink; khung TCP chia/gộp; ngắt truyền và không ghi đè dữ liệu cũ; nhiều client và tranh chấp ghi; dừng/khởi động lại và tính bền vững dữ liệu.
 
-| STT | Kiểm tra | Kết quả |
-| --- | --- | --- |
-| 1 | TCP connection and protocol HELLO | PASS |
-| 2 | Reject unauthenticated file operations | PASS |
-| 3 | Registration recovers an empty uncommitted home | PASS |
-| 4 | Register two independent users | PASS |
-| 5 | Reject duplicate/invalid usernames and short passwords | PASS |
-| 6 | Reject wrong password; close after five failed logins | PASS |
-| 7 | Login and empty private directories | PASS |
-| 8 | Nested folders, Unicode and JSON-safe filenames | PASS |
-| 9 | Text upload/download preserves exact bytes | PASS |
-| 10 | Binary file crossing many frames | PASS |
-| 11 | Zero-byte file transfer | PASS |
-| 12 | Repeated directory listing retains all entries | PASS |
-| 13 | No accidental overwrite; explicit overwrite works | PASS |
-| 14 | Rename and move file/folder without overwriting | PASS |
-| 15 | Only delete empty folders; file deletion works | PASS |
-| 16 | Account isolation and traversal rejection | PASS |
-| 17 | Symbolic-link escape blocked at every path component | PASS |
-| 18 | Reject embedded NUL, malformed UTF-8 and backslashes | PASS |
-| 19 | Fragmented and coalesced application frames | PASS |
-| 20 | Oversized frame disconnects only that client | PASS |
-| 21 | 100 MiB upload limit checked before allocation | PASS |
-| 22 | Incorrect upload sizes never committed | PASS |
-| 23 | Interrupted upload cleanup and existing file preservation | PASS |
-| 24 | Eight concurrent clients transfer distinct files | PASS |
-| 25 | Concurrent non-overwrite commits produce one winner | PASS |
-| 26 | Paused transfer does not block another session | PASS |
-| 27 | Moved upload parent is revalidated before commit | PASS |
-| 28 | A second server cannot reuse active storage | PASS |
-| 29 | Old protocol version is rejected without affecting other clients | PASS |
-| 30 | Logout removes access; another account has a clean session | PASS |
-| 31 | SQLite stores salted password hashes, not passwords | PASS |
-| 32 | Accounts and files persist after server restart | PASS |
+Giao diện được điều khiển tự động bằng callback, dùng server C và kết nối TCP thật. Ảnh `images/login.png`, `images/files.png` là ảnh chụp cửa sổ thật từ lần kiểm thử, với tài khoản thử `gui_demo`.
 
-## Giao diện
-
-Kiểm tra mở cửa sổ thật, gọi callback với dữ liệu hộp thoại được cung cấp tự động và trao đổi TCP thật với server C.
-
-- PASS: Render login screen
-- PASS: Register, login and render private file manager
-- PASS: Create folder using GUI action
-- PASS: Open folder from tree selection
-- PASS: Upload two files, update progress and refresh table
-- PASS: Rename selected file
-- PASS: Download through GUI and verify original bytes
-- PASS: Delete files with confirmation
-- PASS: Navigate up and delete empty folder
-- PASS: Logout and clear password field
-
-## Chạy lại
+Chạy lại trên máy này, sau khi đã có `bin/server-simple`:
 
 ```powershell
 py tests/integration.py --wsl
 py tests/gui_smoke.py --wsl
+py tests/stress.py --wsl
 ```
 
-Xem [JSON server](ket_qua_server.json), [JSON GUI](ket_qua_gui.json), [ảnh đăng nhập](images/login.png) và [ảnh file](images/files.png).
+JSON của lần chạy: `bao-cao/latest.json`, `bao-cao/gui.json`, `bao-cao/stress.json`. `tests/stress.py` lấy số luồng tại thời điểm các client đã đăng nhập, không phải giám sát liên tục sau kiểm thử.
 
-SHA-256 của binary bin/server-simple để nhận diện bản được kiểm tra: 06c03e84e26530d0de2b893f392205a819860c05e8543ce7fb9da4af1b023877.
-Hash này chỉ ghi nhận artifact kiểm thử, không phải chức năng SHA-256 trong giao thức truyền file.
-Chưa kiểm tra trên hai máy vật lý hoặc đo tải lớn.
+Chưa kiểm tra trên hai máy vật lý, mạng Internet thực tế, tải kéo dài hay toàn bộ 64 kết nối. TCP không mã hóa; chỉ dùng tài khoản thử và mạng tin cậy. Giới hạn thử nghiệm không chứng minh hệ thống ổn định trong mọi điều kiện.

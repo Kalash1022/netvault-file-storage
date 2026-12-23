@@ -1,0 +1,169 @@
+{
+  "project": "NetVault Simple",
+  "passed": 32,
+  "failed": false,
+  "checks": [
+    {
+      "test": "TCP connection and protocol HELLO",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Reject unauthenticated file operations",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Registration recovers an empty uncommitted home",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Register two independent users",
+      "status": "PASS",
+      "seconds": 0.11
+    },
+    {
+      "test": "Reject duplicate/invalid usernames and short passwords",
+      "status": "PASS",
+      "seconds": 0.031
+    },
+    {
+      "test": "Reject wrong password; close after five failed logins",
+      "status": "PASS",
+      "seconds": 2.219
+    },
+    {
+      "test": "Login and empty private directories",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Nested folders, Unicode and JSON-safe filenames",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Text upload/download preserves exact bytes",
+      "status": "PASS",
+      "seconds": 0.015
+    },
+    {
+      "test": "Binary file crossing many frames",
+      "status": "PASS",
+      "seconds": 0.688
+    },
+    {
+      "test": "Zero-byte file transfer",
+      "status": "PASS",
+      "seconds": 0.015
+    },
+    {
+      "test": "Repeated directory listing retains all entries",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "No accidental overwrite; explicit overwrite works",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Rename and move file/folder without overwriting",
+      "status": "PASS",
+      "seconds": 0.015
+    },
+    {
+      "test": "Only delete empty folders; file deletion works",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Account isolation and traversal rejection",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Symbolic-link escape blocked at every path component",
+      "status": "PASS",
+      "seconds": 0.187
+    },
+    {
+      "test": "Reject embedded NUL, malformed UTF-8 and backslashes",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Fragmented and coalesced application frames",
+      "status": "PASS",
+      "seconds": 2.11
+    },
+    {
+      "test": "Oversized frame disconnects only that client",
+      "status": "PASS",
+      "seconds": 2.062
+    },
+    {
+      "test": "100 MiB upload limit checked before allocation",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    {
+      "test": "Incorrect upload sizes never committed",
+      "status": "PASS",
+      "seconds": 0.016
+    },
+    {
+      "test": "Interrupted upload cleanup and existing file preservation",
+      "status": "PASS",
+      "seconds": 2.141
+    },
+    {
+      "test": "Eight concurrent clients transfer distinct files",
+      "status": "PASS",
+      "seconds": 2.14
+    },
+    {
+      "test": "Concurrent non-overwrite commits produce one winner",
+      "status": "PASS",
+      "seconds": 4.25
+    },
+    {
+      "test": "Paused transfer does not block another session",
+      "status": "PASS",
+      "seconds": 2.094
+    },
+    {
+      "test": "Moved upload parent is revalidated before commit",
+      "status": "PASS",
+      "seconds": 2.109
+    },
+    {
+      "test": "A second server cannot reuse active storage",
+      "status": "PASS",
+      "seconds": 0.094
+    },
+    {
+      "test": "Old protocol version is rejected without affecting other clients",
+      "status": "PASS",
+      "seconds": 2.047
+    },
+    {
+      "test": "Logout removes access; another account has a clean session",
+      "status": "PASS",
+      "seconds": 2.109
+    },
+    {
+      "test": "SQLite stores salted password hashes, not passwords",
+      "status": "PASS",
+      "seconds": 0.156
+    },
+    {
+      "test": "Accounts and files persist after server restart",
+      "status": "PASS",
+      "seconds": 0.016
+    }
+  ],
+  "error": null,
+  "run": "D:\\Netdev\\project\\test-results\\simple-fdfac6f2fb"
+}

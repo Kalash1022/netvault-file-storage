@@ -1,0 +1,11 @@
+{
+  "workers": 24,
+  "rounds": 5,
+  "uploads": 120,
+  "downloads": 120,
+  "server_threads_at_barrier": 26,
+  "passed": true,
+  "component_length_255_and_256": "PASS",
+  "seconds": 8.64,
+  "run": "D:\\Netdev\\project\\test-results\\simple-983a35bfbc"
+}

@@ -24,17 +24,9 @@ Bản này dùng TCP thuần, dữ liệu trên đường truyền không đư�
 
 Tài khoản được lưu trong SQLite, mật khẩu được băm với salt. Giữ cách lưu này để không phải quản lý file tài khoản thủ công.
 
-## Bản cũ và bản mới
+## Các phiên bản
 
-| Thành phần | Bản cũ trên main | Bản gọn trên simple-tcp |
-| --- | --- | --- |
-| Kết nối | TCP + TLS | TCP |
-| Cổng mặc định | 5500 | 5550 |
-| Binary trên máy | bin/server | bin/server-simple |
-| Dữ liệu mặc định | data/ | data/simple/ |
-| Chứng chỉ | Có | Không dùng |
-
-Thư mục certs và binary cũ có thể vẫn còn trên máy để chạy bản main; bản gọn không đọc chúng. Hai bản dùng kho dữ liệu khác nhau để không làm thay đổi tài khoản/file của nhau.
+Nhánh `main` chứa bản đơn giản TCP, dùng cổng 5550 và dữ liệu mặc định `data/simple/`. Phiên bản TLS trước đây nằm tại commit `c429a5c` trong lịch sử Git. Binary và dữ liệu không được đưa lên Git, cần biên dịch sau khi clone.
 
 ## Mã nguồn cần đọc
 
@@ -64,7 +56,7 @@ Terminal khác:
 python3 client/app.py --host localhost --port 5550
 ~~~
 
-File Linux x86_64 chạy sẵn trên máy hiện tại được biên dịch tĩnh bằng TCC/musl. Khi clone mã nguồn từ Git, chạy make để tạo binary; binary, dữ liệu người dùng và công cụ tạm không được đưa vào Git.
+Sau khi clone mã nguồn từ Git, chạy `make` trong Linux/WSL có GCC và thư viện cần thiết để tạo binary. Binary, dữ liệu người dùng và công cụ tạm không được đưa vào Git. Trên máy hiện tại, binary đã được biên dịch bằng GCC/musl để chạy thử.
 
 ## Kiểm tra và đọc thêm
 
@@ -73,9 +65,10 @@ Windows hiện tại:
 ~~~powershell
 py tests/integration.py --wsl
 py tests/gui_smoke.py --wsl
+py tests/stress.py --wsl
 ~~~
 
-Hoặc mở CHAY_KIEM_THU.cmd. Bộ kiểm tra tự tạo server, cổng và dữ liệu thử riêng.
+Hoặc mở CHAY_KIEM_THU.cmd để chạy kiểm thử tích hợp. Các bộ kiểm tra tự tạo server, cổng và dữ liệu thử riêng. Bài thử stress ghi nhận 24 client và 120 lượt tải lên/tải xuống trong lần chạy ngày 23/12/2026; xem `docs/KET_QUA_KIEM_THU.md`.
 
 - [Demo và xử lý lỗi](docs/DEMO.md)
 - [Giải thích thiết kế](docs/THIET_KE.md)

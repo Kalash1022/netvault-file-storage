@@ -140,7 +140,9 @@ int vault_normalize(const char *input,char out[NV_PATH]) {
         if(n==2&&input[start]=='.'&&input[start+1]=='.') {
             if(!used) return 0;
             while(used&&out[used-1]!='/') used--;
-            if(used) used--; out[used]=0; continue;
+            if(used) used--;
+            out[used]=0;
+            continue;
         }
         if(n>255||used+n+1>=NV_PATH) return 0;
         if(used) out[used++]='/';
@@ -165,8 +167,12 @@ int vault_parent(int root,const char *relative,char leaf[256]) {
     if(!*relative) { errno=EACCES;return -1; }
     char copy[NV_PATH];snprintf(copy,sizeof(copy),"%s",relative);
     char *last=strrchr(copy,'/');
-    if(last) { snprintf(leaf,256,"%s",last+1);*last=0;return vault_directory(root,copy); }
-    snprintf(leaf,256,"%s",copy);return vault_directory(root,"");
+    const char *name=last?last+1:copy;
+    size_t length=strlen(name);
+    if(length==0||length>=256) { errno=ENAMETOOLONG;return -1; }
+    memcpy(leaf,name,length+1);
+    if(last) { *last=0;return vault_directory(root,copy); }
+    return vault_directory(root,"");
 }
 int vault_error(void) {
     if(errno==ENOENT) return NV_NOT_FOUND;
